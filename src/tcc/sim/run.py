@@ -14,7 +14,12 @@ import pandas as pd
 from tcc.config import load_config
 from tcc.data.paths import resolve
 from tcc.sim.experiment import operating_points, prepare, run_sweep
-from tcc.sim.figures import plot_cost_at_epsilon, plot_pareto, plot_rmse_vs_cost
+from tcc.sim.figures import (
+    plot_cost_at_epsilon,
+    plot_pareto,
+    plot_policies_at_operating_point,
+    plot_rmse_vs_cost,
+)
 from tcc.sim.sanity import write_sanity_report
 
 
@@ -59,6 +64,10 @@ def main(argv: list[str] | None = None) -> None:
         plot_pareto(table, lead_time, epsilons, figures / f"pareto_cost_violation_L{lead_time}.png")
     plot_cost_at_epsilon(points, figures / "cost_at_epsilon.png")
     plot_rmse_vs_cost(points, pd.read_csv(forecast_path), main_lead, figures / "rmse_vs_cost.png")
+    # Figura do relatório (Cap. 4): políticas no ponto de operação do menor ε.
+    plot_policies_at_operating_point(
+        setup, points, cfg, min(epsilons), figures / "policies_operating_point.png"
+    )
     print(f"[experimento] tabelas em {tables} e figuras em {figures}", flush=True)
 
     write_sanity_report(cfg)
