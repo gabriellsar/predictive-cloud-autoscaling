@@ -11,4 +11,4 @@ $ENV{TEXINPUTS} = join(':', map { "$root/$_//" } qw(template chapters figures)) 
 $ENV{BIBINPUTS} = "$root/bibliography//:";
 $ENV{BSTINPUTS} = "$root/template//:";
 
-$success_cmd = 'cp aux/%R.pdf %R.pdf';
+$success_cmd = 'cp aux/%R.pdf GABRIEL_ROSAS_2210689.pdf';

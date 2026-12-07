@@ -1,0 +1,166 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v<VERSION> }
+
+\bibitem[Agull{\'o} et al. 2025]{agullo2025enhancing}
+\abntrefinfo{Agull{\'o} et al.}{AGULL{\'O} et al.}{2025}
+{AGULL{\'O}, F. et al. Enhancing the output of time series forecasting algorithms for cloud resource provisioning.
+\textbf{Future Generation Computer Systems}, v.~170, p. 107833, 2025.}
+
+\bibitem[{ALIBABA GROUP} 2018]{alibaba2018trace}
+\abntrefinfo{{ALIBABA GROUP}}{{ALIBABA GROUP}}{2018}
+{{ALIBABA GROUP}. \textbf{Alibaba Cluster Trace Program}. 2018.
+Disponível em: \url{https://github.com/alibaba/clusterdata}. Acesso em: 14 out. 2026.}
+
+\bibitem[{AMAZON WEB SERVICES} 2024]{aws2024predictive}
+\abntrefinfo{{AMAZON WEB SERVICES}}{{AMAZON WEB SERVICES}}{2024}
+{{AMAZON WEB SERVICES}. \textbf{Predictive scaling for {Amazon EC2 Auto Scaling}}. 2024.
+Documentação do Amazon EC2 Auto Scaling. Disponível em: \url{https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html}. Acesso em: 14 out. 2026.}
+
+\bibitem[Beloglazov e Buyya 2012]{beloglazov2012optimal}
+\abntrefinfo{Beloglazov e Buyya}{BELOGLAZOV; BUYYA}{2012}
+{BELOGLAZOV, A.; BUYYA, R. Optimal online deterministic algorithms and adaptive heuristics for energy and performance efficient dynamic consolidation of virtual machines in cloud data centers.
+\textbf{Concurrency and Computation: Practice and Experience}, v.~24, n.~13, p. 1397--1420, 2012.}
+
+\bibitem[Bengio, Simard e Frasconi 1994]{bengio1994learning}
+\abntrefinfo{Bengio, Simard e Frasconi}{BENGIO; SIMARD; FRASCONI}{1994}
+{BENGIO, Y.; SIMARD, P.; FRASCONI, P. Learning long-term dependencies with gradient descent is difficult.
+\textbf{IEEE Transactions on Neural Networks}, v.~5, n.~2, p. 157--166, 1994.}
+
+\bibitem[{\relax Ben Taieb} et al. 2012]{taieb2012strategies}
+\abntrefinfo{{\relax Ben Taieb} et al.}{{\relax BEN TAIEB} et al.}{2012}
+{{\relax BEN TAIEB}, S. et al. A review and comparison of strategies for multi-step ahead time series forecasting based on the {NN5} forecasting competition.
+\textbf{Expert Systems with Applications}, v.~39, n.~8, p. 7067--7083, 2012.}
+
+\bibitem[Beyer et al. 2016]{beyer2016sre}
+\abntrefinfo{Beyer et al.}{BEYER et al.}{2016}
+{BEYER, B. et al. \textbf{Site Reliability Engineering: How Google Runs Production Systems}. Sebastopol, CA: O'Reilly Media, 2016.}
+
+\bibitem[Bodra e Khairnar 2025]{bodra2025ml}
+\abntrefinfo{Bodra e Khairnar}{BODRA; KHAIRNAR}{2025}
+{BODRA, D.; KHAIRNAR, S. Machine learning-based cloud resource allocation algorithms: a comprehensive comparative review.
+\textbf{Frontiers in Computer Science}, v.~7, p. 1678976, 2025.}
+
+\bibitem[Box et al. 2015]{box2015time}
+\abntrefinfo{Box et al.}{BOX et al.}{2015}
+{BOX, G. E.~P. et al. \textbf{Time Series Analysis: Forecasting and Control}. 5. ed. Hoboken, NJ: John Wiley \& Sons, 2015.}
+
+\bibitem[Calheiros et al. 2015]{calheiros2015arima}
+\abntrefinfo{Calheiros et al.}{CALHEIROS et al.}{2015}
+{CALHEIROS, R.~N. et al. Workload prediction using {ARIMA} model and its impact on cloud applications' {QoS}.
+\textbf{IEEE Transactions on Cloud Computing}, v.~3, n.~4, p. 449--458, 2015.}
+
+\bibitem[Calheiros et al. 2011]{calheiros2011cloudsim}
+\abntrefinfo{Calheiros et al.}{CALHEIROS et al.}{2011}
+{CALHEIROS, R.~N. et al. {CloudSim}: a toolkit for modeling and simulation of cloud computing environments and evaluation of resource provisioning algorithms.
+\textbf{Software: Practice and Experience}, v.~41, n.~1, p. 23--50, 2011.}
+
+\bibitem[Cho et al. 2014]{cho2014gru}
+\abntrefinfo{Cho et al.}{CHO et al.}{2014}
+{CHO, K. et al. Learning phrase representations using {RNN} encoder--decoder for statistical machine translation. In:  \textbf{Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)}. [S.l.: s.n.], 2014. p. 1724--1734.}
+
+\bibitem[Chung et al. 2014]{chung2014empirical}
+\abntrefinfo{Chung et al.}{CHUNG et al.}{2014}
+{CHUNG, J. et al. Empirical evaluation of gated recurrent neural networks on sequence modeling. In:  \textbf{NIPS 2014 Workshop on Deep Learning}. [S.l.: s.n.], 2014. Disponível em: \url{https://arxiv.org/abs/1412.3555}. Acesso em: 14 out. 2026.}
+
+\bibitem[Diebold e Mariano 1995]{diebold1995comparing}
+\abntrefinfo{Diebold e Mariano}{DIEBOLD; MARIANO}{1995}
+{DIEBOLD, F.~X.; MARIANO, R.~S. Comparing predictive accuracy.
+\textbf{Journal of Business \& Economic Statistics}, v.~13, n.~3, p. 253--263, 1995.}
+
+\bibitem[Efron e Tibshirani 1993]{efron1993introduction}
+\abntrefinfo{Efron e Tibshirani}{EFRON; TIBSHIRANI}{1993}
+{EFRON, B.; TIBSHIRANI, R.~J. \textbf{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.}
+
+\bibitem[Harris et al. 2020]{harris2020numpy}
+\abntrefinfo{Harris et al.}{HARRIS et al.}{2020}
+{HARRIS, C.~R. et al. Array programming with {NumPy}.
+\textbf{Nature}, v.~585, p. 357--362, 2020.}
+
+\bibitem[Hochreiter e Schmidhuber 1997]{hochreiter1997lstm}
+\abntrefinfo{Hochreiter e Schmidhuber}{HOCHREITER; SCHMIDHUBER}{1997}
+{HOCHREITER, S.; SCHMIDHUBER, J. Long short-term memory.
+\textbf{Neural Computation}, v.~9, n.~8, p. 1735--1780, 1997.}
+
+\bibitem[Holm 1979]{holm1979simple}
+\abntrefinfo{Holm}{HOLM}{1979}
+{HOLM, S. A simple sequentially rejective multiple test procedure.
+\textbf{Scandinavian Journal of Statistics}, v.~6, n.~2, p. 65--70, 1979.}
+
+\bibitem[Hunter 2007]{hunter2007matplotlib}
+\abntrefinfo{Hunter}{HUNTER}{2007}
+{HUNTER, J.~D. Matplotlib: A {2D} graphics environment.
+\textbf{Computing in Science \& Engineering}, v.~9, n.~3, p. 90--95, 2007.}
+
+\bibitem[Hyndman e Athanasopoulos 2018]{hyndman2018forecasting}
+\abntrefinfo{Hyndman e Athanasopoulos}{HYNDMAN; ATHANASOPOULOS}{2018}
+{HYNDMAN, R.~J.; ATHANASOPOULOS, G. \textbf{Forecasting: principles and practice}. 2. ed. Melbourne: OTexts, 2018. Disponível em: \url{https://otexts.com/fpp2/}. Acesso em: 14 out. 2026.}
+
+\bibitem[Lorido-Botran, Miguel-Alonso e Lozano 2014]{lorido2014autoscaling}
+\abntrefinfo{Lorido-Botran, Miguel-Alonso e Lozano}{LORIDO-BOTRAN; MIGUEL-ALONSO; LOZANO}{2014}
+{LORIDO-BOTRAN, T.; MIGUEL-ALONSO, J.; LOZANO, J.~A. A review of auto-scaling techniques for elastic applications in cloud environments.
+\textbf{Journal of Grid Computing}, v.~12, n.~4, p. 559--592, 2014.}
+
+\bibitem[Mao e Humphrey 2012]{mao2012startup}
+\abntrefinfo{Mao e Humphrey}{MAO; HUMPHREY}{2012}
+{MAO, M.; HUMPHREY, M. A performance study on the {VM} startup time in the cloud. In:  \textbf{2012 IEEE Fifth International Conference on Cloud Computing (CLOUD)}. [S.l.: s.n.], 2012. p. 423--430.}
+
+\bibitem[McKinney 2010]{mckinney2010pandas}
+\abntrefinfo{McKinney}{MCKINNEY}{2010}
+{MCKINNEY, W. Data structures for statistical computing in {Python}. In:  WALT, S. van~der; MILLMAN, J. (Ed.). \textbf{Proceedings of the 9th Python in Science Conference}. [S.l.: s.n.], 2010. p. 56--61.}
+
+\bibitem[Mell e Grance 2011]{mell2011nist}
+\abntrefinfo{Mell e Grance}{MELL; GRANCE}{2011}
+{MELL, P.; GRANCE, T. \textbf{The {NIST} Definition of Cloud Computing}. Gaithersburg, MD: National Institute of Standards and Technology, 2011.  (NIST Special Publication, 800-145).}
+
+\bibitem[Pan et al. 2023]{pan2023magicscaler}
+\abntrefinfo{Pan et al.}{PAN et al.}{2023}
+{PAN, Z. et al. {MagicScaler}: Uncertainty-aware, predictive autoscaling.
+\textbf{Proceedings of the VLDB Endowment}, v.~16, n.~12, p. 3808--3821, 2023.}
+
+\bibitem[Paszke et al. 2019]{paszke2019pytorch}
+\abntrefinfo{Paszke et al.}{PASZKE et al.}{2019}
+{PASZKE, A. et al. {PyTorch}: An imperative style, high-performance deep learning library. In:  \textbf{Advances in Neural Information Processing Systems 32 (NeurIPS 2019)}. [S.l.: s.n.], 2019.}
+
+\bibitem[Raasveldt e M{\"u}hleisen 2019]{raasveldt2019duckdb}
+\abntrefinfo{Raasveldt e M{\"u}hleisen}{RAASVELDT; M{\"U}HLEISEN}{2019}
+{RAASVELDT, M.; M{\"U}HLEISEN, H. {DuckDB}: an embeddable analytical database. In:  \textbf{Proceedings of the 2019 International Conference on Management of Data (SIGMOD '19)}. [S.l.]: ACM, 2019. p. 1981--1984.}
+
+\bibitem[Rosas 2026]{rosas2026repo}
+\abntrefinfo{Rosas}{ROSAS}{2026}
+{ROSAS, G. L.~{\relax de S}. \textbf{predictive-cloud-autoscaling: código do Projeto Final}. 2026.
+Disponível em: \url{https://github.com/gabriellsar/predictive-cloud-autoscaling}. Acesso em: 20 out. 2026.}
+
+\bibitem[Rossi et al. 2025]{rossi2023forecasting}
+\abntrefinfo{Rossi et al.}{ROSSI et al.}{2025}
+{ROSSI, A. et al. Forecasting workload in cloud computing: towards uncertainty-aware predictions and transfer learning.
+\textbf{Cluster Computing}, v.~28, n.~4, p.~258, 2025.
+Código e dados disponíveis em: \url{https://github.com/andreareds/TowardsUncertaintyAwareWorkloadPrediction}. Acesso em: 14 out. 2026.}
+
+\bibitem[Seabold e Perktold 2010]{seabold2010statsmodels}
+\abntrefinfo{Seabold e Perktold}{SEABOLD; PERKTOLD}{2010}
+{SEABOLD, S.; PERKTOLD, J. statsmodels: Econometric and statistical modeling with {Python}. In:  \textbf{Proceedings of the 9th Python in Science Conference}. [S.l.: s.n.], 2010.}
+
+\bibitem[{\relax Silva Filho} et al. 2017]{silvafilho2017cloudsimplus}
+\abntrefinfo{{\relax Silva Filho} et al.}{{\relax SILVA FILHO} et al.}{2017}
+{{\relax SILVA FILHO}, M.~C. et al. {CloudSim Plus}: a cloud computing simulation framework pursuing software engineering principles for improved modularity, extensibility and correctness. In:  \textbf{2017 IFIP/IEEE Symposium on Integrated Network and Service Management (IM)}. [S.l.: s.n.], 2017. p. 400--406.}
+
+\bibitem[{THE KUBERNETES AUTHORS} 2024]{kubernetes2024hpa}
+\abntrefinfo{{THE KUBERNETES AUTHORS}}{{THE KUBERNETES AUTHORS}}{2024}
+{{THE KUBERNETES AUTHORS}. \textbf{Horizontal Pod Autoscaling}. 2024.
+Documentação do Kubernetes. Disponível em: \url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/}. Acesso em: 14 out. 2026.}
+
+\bibitem[Wilkes 2020]{wilkes2020google}
+\abntrefinfo{Wilkes}{WILKES}{2020}
+{WILKES, J. \textbf{Google cluster-usage traces v3}.
+Mountain View, CA, USA, 2020. Disponível em: \url{https://github.com/google/cluster-data}. Acesso em: 14 out. 2026.}
+
+\bibitem[Xu et al. 2022]{xu2022esdnn}
+\abntrefinfo{Xu et al.}{XU et al.}{2022}
+{XU, M. et al. {esDNN}: Deep neural network based multivariate workload prediction in cloud computing environments.
+\textbf{ACM Transactions on Internet Technology}, v.~22, n.~3, p. 75:1--75:24, 2022.}
+
+\end{thebibliography}
