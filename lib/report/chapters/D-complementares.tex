@@ -1,0 +1,61 @@
+\chapter{Resultados complementares}
+\label{ap:complementares}
+
+A Tabela~\ref{tab:pontos-operacao-L2} mostra os pontos de operação com antecedência $L = 2$, e a Tabela~\ref{tab:uoa}, a demanda não atendida, a ociosidade e as alterações no número de instâncias com $L = 1$ (Seção~\ref{sec:resultados-preliminares}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Pontos de operação no teste, com $L = 2$}
+\label{tab:pontos-operacao-L2}
+\footnotesize
+\begin{tabular}{l rr @{\hspace{14pt}} rr}
+\toprule
+ & \multicolumn{2}{c}{$\varepsilon = 1\%$} & \multicolumn{2}{c}{$\varepsilon = 5\%$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Política} & $C_{\mathrm{norm}}$ & $V$ (\%) & $C_{\mathrm{norm}}$ & $V$ (\%) \\
+\midrule
+Oráculo & 1,000 & 0,00 & 1,000 & 0,00 \\
+Dimensionamento estático & 1,830 & 0,22 & 1,830 & 0,22 \\
+Reativa (HPA) & 1,376 & 0,65 & 1,223 & 4,98 \\
+\textit{Preditiva com:} & & & & \\
+\quad ARIMA & 1,385 & 0,65 & 1,238 & 3,25 \\
+\quad GRU & 1,356 & 0,43 & 1,226 & 3,68 \\
+\quad Holt-Winters & 1,440 & 0,87 & 1,233 & 3,03 \\
+\quad Ingênuo & 1,412 & 0,65 & 1,275 & 3,90 \\
+\quad Média móvel & 1,434 & 0,43 & 1,238 & 3,90 \\
+\quad Sazonal ingênuo & 1,270 & \textbf{13,64} & 1,103 & \textbf{33,55} \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborado pelo autor.}
+\smallskip
+\parbox{\textwidth}{\footnotesize Nota: os parâmetros são escolhidos na validação com $L = 2$, da mesma forma que com $L = 1$. Valores de $V$ em negrito ultrapassam $\varepsilon$ no teste.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Demanda não atendida, ociosidade e alterações no teste}
+\label{tab:uoa}
+\footnotesize
+\begin{tabular}{l rrr @{\hspace{12pt}} rrr}
+\toprule
+ & \multicolumn{3}{c}{$\varepsilon = 1\%$} & \multicolumn{3}{c}{$\varepsilon = 5\%$} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Política} & $U$ (\%) & $O$ (\%) & $A$ & $U$ (\%) & $O$ (\%) & $A$ \\
+\midrule
+Oráculo & 0,00 & 1,89 & 378 & 0,00 & 1,89 & 378 \\
+Dimensionamento estático & 0,01 & 46,41 & 0 & 0,01 & 46,41 & 0 \\
+Reativa (HPA) & 0,06 & 26,84 & 116 & 0,39 & 18,37 & 116 \\
+\textit{Preditiva com:} & & & & & & \\
+\quad ARIMA & 0,04 & 25,40 & 386 & 0,29 & 16,84 & 379 \\
+\quad GRU & 0,06 & 23,83 & 345 & 0,24 & 18,37 & 326 \\
+\quad Holt-Winters & 0,07 & 29,50 & 409 & 0,31 & 17,49 & 411 \\
+\quad Ingênuo & 0,02 & 28,57 & 403 & 0,25 & 18,82 & 397 \\
+\quad Média móvel & 0,06 & 27,60 & 284 & 0,26 & 20,92 & 282 \\
+\quad Sazonal ingênuo & 1,22 & 23,66 & 408 & 4,34 & 14,89 & 398 \\
+\bottomrule
+\end{tabular}
+
+\fonte{Elaborado pelo autor.}
+\smallskip
+\parbox{\textwidth}{\footnotesize Nota: valores nos pontos de operação da Tabela~\ref{tab:pontos-operacao}, com $L = 1$; o oráculo e o dimensionamento estático não dependem de $\varepsilon$.}
+\end{table}

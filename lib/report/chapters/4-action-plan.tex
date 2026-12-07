@@ -1,45 +1,37 @@
 \chapter{Revisão do Plano de Ação}
 \label{cap:plano-acao}
 
-Este capítulo compara o plano do Projeto Final I com o que foi realizado, discute as dificuldades e apresenta os resultados preliminares, que sustentam a viabilidade da proposta. A proposta previa a avaliação no CloudSim Plus, mas o protótipo usou um simulador próprio, em Python, porque a decisão estudada se resume a escolher $n_t$ a partir da demanda agregada e o simulador pôde ser coberto por testes; ele continua no Projeto Final II, com o CloudSim Plus como validação opcional. Ficam para o Projeto Final II os objetivos \ref{oe:memoria}, \ref{oe:robustez} e \ref{oe:replicacao} e a conclusão de \ref{oe:custo} a \ref{oe:sensibilidade} (Tabela~\ref{tab:cronograma-pf2}).
+Este capítulo compara o que estava na proposta com o que foi realizado, discute as dificuldades encontradas, apresenta os resultados preliminares, que sustentam a viabilidade da proposta, e discute as ameaças à validade desses resultados e as pendências para o Projeto Final II.
 
-\section{Atividades realizadas}
+\section{Proposta e atividades realizadas}
 \label{sec:atividades-realizadas}
 \label{sec:plano-previsto}
 
-A meta do Projeto Final I foi um protótipo de ponta a ponta, do rastro bruto da Alibaba ao custo e às violações de cada política, como evidência de viabilidade. A construção foi dividida em fases curtas, cada uma com uma especificação e um critério de aceite, todas concluídas antes do prazo de 31/10/2026; as datas, tiradas do histórico de versões do repositório \cite{rosas2026repo}, estão na Tabela~\ref{tab:cronograma-pf1}.
+A proposta previa avaliar uma rede neural de previsão de carga como guia da alocação proativa de recursos em um centro de dados simulado no CloudSim Plus, em comparação com métodos tradicionais de previsão e de alocação. A meta do PF~I foi um protótipo de ponta a ponta, do rastro bruto ao custo e às violações de cada política, como evidência de viabilidade. A construção foi dividida em fases curtas, cada uma com uma especificação e um critério de aceite, e todas foram concluídas em outubro, antes do planejado (Tabela~\ref{tab:cronograma-pf1}).
 
-O rastro da Alibaba foi agregado em uma série de demanda de processador com intervalos de cinco minutos, que cobre os oito dias do rastro. Como nem todas as máquinas enviam medições em todos os intervalos, a demanda é a utilização média das máquinas que reportaram, estendida ao total de máquinas, o que evita subestimá-la nos intervalos incompletos. As lacunas curtas foram interpoladas, e a interrupção de cerca de cinco horas na coleta, dentro do treino, foi preenchida com o mesmo horário do dia anterior. A Figura~\ref{fig:serie} mostra a série, a divisão cronológica, o trecho preenchido, em tracejado, e a cobertura, com o limite abaixo do qual o intervalo é lacuna. A validação e o teste têm cobertura quase completa, e o trecho menos confiável, no início do rastro, fica no treino.
+O protótipo seguiu a proposta, com duas diferenças. O simulador foi implementado em Python no lugar do CloudSim Plus, porque a decisão estudada se resume a escolher $n_t$ a partir da demanda agregada, sem o posicionamento de máquinas virtuais e a execução de tarefas que o CloudSim Plus modela; um simulador próprio, na mesma linguagem dos previsores, pôde ser coberto por testes de casos calculados à mão, e o CloudSim Plus fica como validação opcional no PF~II. Além disso, o rastro do Google ficou para o PF~II (\ref{oe:replicacao}), para que o protocolo fosse fechado primeiro em um único rastro.
 
-\begin{figure}[htbp]
-\centering
-\caption{Demanda de processador e cobertura do rastro da Alibaba}
-\includegraphics[width=0.85\textwidth]{figures/series_full.png}
-\label{fig:serie}
-\fonte{Elaborado pelo autor.}
-\end{figure}
-
-Os seis previsores foram implementados sob a interface comum da Seção~\ref{sec:solucao} e avaliados com origem móvel (\textit{walk-forward}); testes automatizados verificam que alterar os dados posteriores à origem não muda nenhuma previsão. O simulador e as políticas têm testes de casos calculados à mão e verificações de sanidade, como a de que o oráculo não viola nenhum intervalo.
+Os seis previsores foram implementados sob a interface comum da Seção~\ref{sec:solucao} e avaliados com origem móvel (\textit{walk-forward}), e testes automatizados verificam que alterar os dados posteriores à origem não muda nenhuma previsão. O simulador e as políticas têm testes de casos calculados à mão e verificações de sanidade, como a de que o oráculo não viola nenhum intervalo.
 
 \section{Dificuldades encontradas}
 \label{sec:dificuldades}
 
-\textbf{Holt-Winters.} O statsmodels não aplica os parâmetros estimados a dados novos, e reajustar o modelo em cada origem seria lento demais. A recursão do método foi implementada no próprio previsor, com os parâmetros do treino, e um teste confirma que ela reproduz a biblioteca até a precisão de máquina.
+A primeira dificuldade foi o Holt-Winters: o statsmodels não aplica os parâmetros estimados a dados novos, e reajustar o modelo em cada origem seria lento demais. A recursão do método foi implementada no próprio previsor, com os parâmetros do treino, e um teste confirma que ela reproduz a biblioteca até a precisão de máquina.
 
-\textbf{Ponto flutuante.} Três problemas tiveram origem no ponto flutuante: o oráculo aparecia com violações inexistentes, porque $k \cdot \lceil d_t / k \rceil$ pode ficar ligeiramente abaixo de $d_t$; o arredondamento para cima saltava para o inteiro seguinte quando o valor exato era inteiro; e a soma paralela do DuckDB variava na última casa decimal entre execuções. Comparações e arredondamentos passaram a usar tolerância relativa de $10^{-9}$, e a série, seis casas decimais.
+Três outros problemas vieram do ponto flutuante: o oráculo aparecia com violações inexistentes, porque $k \cdot \lceil d_t / k \rceil$ pode ficar ligeiramente abaixo de $d_t$; o arredondamento para cima saltava para o inteiro seguinte quando o valor exato era inteiro; e a soma paralela do DuckDB variava na última casa decimal entre execuções. Comparações e arredondamentos passaram a usar tolerância relativa de $10^{-9}$, e a série, seis casas decimais.
 
-\textbf{Tamanho do teste.} Com 462 intervalos, um intervalo com violação vale 0,22 ponto percentual de $V$, e a diferença entre cumprir ou não $\varepsilon = 1\%$ no teste é de um único intervalo. A primeira versão descartava o início do rastro, de cobertura menor; usar o rastro completo aumentou o teste em 30\%, mas não mudou a ordem de grandeza do problema, o que motiva a avaliação com várias janelas de teste (\ref{oe:robustez}).
+A dificuldade que permanece é o tamanho do teste. Com 462 intervalos, um intervalo com violação vale 0,22 ponto percentual de $V$, e cumprir ou não $\varepsilon = 1\%$ no teste depende de um único intervalo. Usar o rastro completo, em vez de descartar o início de cobertura menor, aumentou o teste em 30\%, mas não mudou a ordem de grandeza do problema, que é tratado na Seção~\ref{sec:ameacas}.
 
 \section{Resultados preliminares}
 \label{sec:resultados-preliminares}
 
-Os resultados, com os parâmetros da Tabela~\ref{tab:parametros}, são preliminares: com uma única janela de teste e uma única semente da GRU, diferenças de poucos por cento entre previsores não permitem afirmar que um é melhor que outro.
+Os resultados vêm de uma série, de uma janela de teste e de uma semente da GRU. Servem para mostrar que o protocolo funciona de ponta a ponta e para orientar o PF~II, mas diferenças de poucos por cento entre previsores não permitem afirmar que um é melhor que outro (Seção~\ref{sec:ameacas}).
 
-No erro de previsão (Tabela~\ref{tab:erro-previsao}, em máquinas equivalentes), o ARIMA e a GRU são os melhores, e o sazonal ingênuo, que repete o valor de um dia antes, é o pior por larga margem; o erro nos demais horizontes está no Apêndice~\ref{ap:erro-horizonte}.
+No erro de previsão (Tabela~\ref{tab:erro-previsao}), o ARIMA e a GRU são os melhores, e o sazonal ingênuo é o pior por larga margem, com RMSE mais que o dobro do ingênuo e viés que muda de sinal entre a validação ($+96$) e o teste ($-166$). Repetir o dia anterior erra justamente porque a demanda não se repete de um dia para o outro, como indicava a caracterização da Seção~\ref{sec:dados}. O erro nos demais horizontes está no Apêndice~\ref{ap:erro-horizonte}.
 
 \begin{table}[htbp]
 \centering
-\caption{Erro das previsões no teste, com $h = 1$}
+\caption{Erro das previsões no teste, com $h = 1$, em máquinas equivalentes}
 \label{tab:erro-previsao}
 \footnotesize
 \begin{tabular}{lrrrr}
@@ -57,77 +49,76 @@ Sazonal ingênuo & 360,90 & 291,42 & $-166{,}41$ & 66,9\% \\
 \fonte{Elaborado pelo autor.}
 \end{table}
 
-A Figura~\ref{fig:custo} resume o custo de cada política no seu ponto de operação, detalhado na Tabela~\ref{tab:pontos-operacao}. O principal resultado é que, entre as políticas que cumprem o limite no teste, ajustar a capacidade à demanda reduz o custo em 24\% a 30\% com $\varepsilon = 1\%$ e em 32\% a 36\% com $\varepsilon = 5\%$ em relação ao dimensionamento estático, faixa comparável à de \citeonline{calheiros2015arima}. Esse ganho vem da elasticidade, e não da previsão: em $\varepsilon = 5\%$, a melhor preditiva, com o ARIMA, fica só 1,7\% abaixo da reativa, e as diferenças entre previsores são de poucos por cento, com a GRU e o ARIMA alternando a primeira posição entre os dois limites. O custo acima do oráculo é quase todo capacidade ociosa, já que a demanda não atendida é desprezível em quase todas as políticas (Tabela~\ref{tab:uoa}).
+O primeiro achado é que ajustar a capacidade à demanda reduz muito o custo. Entre as políticas que cumprem o limite no teste, a economia frente ao dimensionamento estático é de 24\% a 30\% com $\varepsilon = 1\%$ e de 32\% a 36\% com $\varepsilon = 5\%$ (Figura~\ref{fig:custo} e Tabela~\ref{tab:pontos-operacao}), faixa comparável à de \citeonline{calheiros2015arima}. A Figura~\ref{fig:politicas} mostra a origem da diferença: a estática mantém quase metade da capacidade ociosa, enquanto a reativa e a preditiva acompanham o ciclo diário.
 
 \begin{figure}[htbp]
 \centering
 \caption{Custo de cada política no ponto de operação}
-\includegraphics[width=\textwidth]{figures/cost_at_epsilon.png}
+\includegraphics[width=0.75\textwidth]{figures/cost_at_epsilon.png}
 \label{fig:custo}
 \fonte{Elaborado pelo autor.}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Pontos de operação no teste}
+\caption{Pontos de operação no teste, com $L = 1$}
 \label{tab:pontos-operacao}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{l rrr rr @{\hspace{6pt}} rrr rr}
-\toprule
- & \multicolumn{5}{c}{$\varepsilon = 1\%$} & \multicolumn{5}{c}{$\varepsilon = 5\%$} \\
-\cmidrule(lr){2-6} \cmidrule(lr){7-11}
- & \multicolumn{3}{c}{$L = 1$} & \multicolumn{2}{c}{$L = 2$} & \multicolumn{3}{c}{$L = 1$} & \multicolumn{2}{c}{$L = 2$} \\
-\cmidrule(lr){2-4} \cmidrule(lr){5-6} \cmidrule(lr){7-9} \cmidrule(lr){10-11}
-\textbf{Política} & \textbf{Par.} & $C_{\mathrm{norm}}$ & $V$ (\%) & $C_{\mathrm{norm}}$ & $V$ (\%) & \textbf{Par.} & $C_{\mathrm{norm}}$ & $V$ (\%) & $C_{\mathrm{norm}}$ & $V$ (\%) \\
-\midrule
-Oráculo & -- & 1,000 & 0,00 & 1,000 & 0,00 & -- & 1,000 & 0,00 & 1,000 & 0,00 \\
-Dimensionamento estático & -- & 1,830 & 0,22 & 1,830 & 0,22 & -- & 1,830 & 0,22 & 1,830 & 0,22 \\
-Reativa (HPA) & 0,82 & 1,340 & \textbf{1,08} & 1,376 & 0,65 & 0,92 & 1,197 & 4,98 & 1,223 & 4,98 \\
-\textit{Preditiva com:} & & & & & & & & & & \\
-\quad ARIMA & 0,32 & 1,315 & 0,87 & 1,385 & 0,65 & 0,18 & 1,176 & 3,90 & 1,238 & 3,25 \\
-\quad GRU & 0,28 & 1,287 & 0,87 & 1,356 & 0,43 & 0,19 & 1,199 & 3,25 & 1,226 & 3,68 \\
-\quad Holt-Winters & 0,40 & 1,391 & 0,43 & 1,440 & 0,87 & 0,19 & 1,185 & 3,46 & 1,233 & 3,03 \\
-\quad Ingênuo & 0,38 & 1,373 & 0,87 & 1,412 & 0,65 & 0,21 & 1,206 & 3,46 & 1,275 & 3,90 \\
-\quad Média móvel & 0,36 & 1,354 & 0,43 & 1,434 & 0,43 & 0,24 & 1,238 & 3,90 & 1,238 & 3,90 \\
-\quad Sazonal ingênuo & 0,42 & 1,270 & \textbf{13,64} & 1,270 & \textbf{13,64} & 0,23 & 1,103 & \textbf{33,55} & 1,103 & \textbf{33,55} \\
-\bottomrule
-\end{tabular}
-
-\fonte{Elaborado pelo autor.}
-\smallskip
-\parbox{\textwidth}{\footnotesize Nota: Par. é a margem $m$ na política preditiva e a utilização-alvo $u^{*}$ na reativa, escolhida na validação (Seção~\ref{sec:solucao}) com $L = 1$; com $L = 2$, a escolha é refeita da mesma forma. Valores de $V$ em negrito ultrapassam $\varepsilon$ no teste.}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Demanda não atendida, ociosidade e alterações no teste}
-\label{tab:uoa}
-\footnotesize
-\begin{tabular}{l rrr @{\hspace{12pt}} rrr}
+\begin{tabular}{l rrr @{\hspace{14pt}} rrr}
 \toprule
  & \multicolumn{3}{c}{$\varepsilon = 1\%$} & \multicolumn{3}{c}{$\varepsilon = 5\%$} \\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7}
-\textbf{Política} & $U$ (\%) & $O$ (\%) & $A$ & $U$ (\%) & $O$ (\%) & $A$ \\
+\textbf{Política} & \textbf{Par.} & $C_{\mathrm{norm}}$ & $V$ (\%) & \textbf{Par.} & $C_{\mathrm{norm}}$ & $V$ (\%) \\
 \midrule
-Oráculo & 0,00 & 1,89 & 378 & 0,00 & 1,89 & 378 \\
-Dimensionamento estático & 0,01 & 46,41 & 0 & 0,01 & 46,41 & 0 \\
-Reativa (HPA) & 0,06 & 26,84 & 116 & 0,39 & 18,37 & 116 \\
+Oráculo & -- & 1,000 & 0,00 & -- & 1,000 & 0,00 \\
+Dimensionamento estático & -- & 1,830 & 0,22 & -- & 1,830 & 0,22 \\
+Reativa (HPA) & 0,82 & 1,340 & \textbf{1,08} & 0,92 & 1,197 & 4,98 \\
 \textit{Preditiva com:} & & & & & & \\
-\quad ARIMA & 0,04 & 25,40 & 386 & 0,29 & 16,84 & 379 \\
-\quad GRU & 0,06 & 23,83 & 345 & 0,24 & 18,37 & 326 \\
-\quad Holt-Winters & 0,07 & 29,50 & 409 & 0,31 & 17,49 & 411 \\
-\quad Ingênuo & 0,02 & 28,57 & 403 & 0,25 & 18,82 & 397 \\
-\quad Média móvel & 0,06 & 27,60 & 284 & 0,26 & 20,92 & 282 \\
-\quad Sazonal ingênuo & 1,22 & 23,66 & 408 & 4,34 & 14,89 & 398 \\
+\quad ARIMA & 0,32 & 1,315 & 0,87 & 0,18 & 1,176 & 3,90 \\
+\quad GRU & 0,28 & 1,287 & 0,87 & 0,19 & 1,199 & 3,25 \\
+\quad Holt-Winters & 0,40 & 1,391 & 0,43 & 0,19 & 1,185 & 3,46 \\
+\quad Ingênuo & 0,38 & 1,373 & 0,87 & 0,21 & 1,206 & 3,46 \\
+\quad Média móvel & 0,36 & 1,354 & 0,43 & 0,24 & 1,238 & 3,90 \\
+\quad Sazonal ingênuo & 0,42 & 1,270 & \textbf{13,64} & 0,23 & 1,103 & \textbf{33,55} \\
 \bottomrule
 \end{tabular}
-
 \fonte{Elaborado pelo autor.}
 \smallskip
-\parbox{\textwidth}{\footnotesize Nota: valores nos pontos de operação da Tabela~\ref{tab:pontos-operacao}; o oráculo e o dimensionamento estático não dependem de $\varepsilon$.}
+\parbox{\textwidth}{\footnotesize Nota: Par. é a margem $m$ na política preditiva e a utilização-alvo $u^{*}$ na reativa, escolhida na validação (Seção~\ref{sec:solucao}). Valores de $V$ em negrito ultrapassam $\varepsilon$ no teste.}
 \end{table}
 
-A ordenação por erro também não se repete na ordenação por custo. A GRU tem RMSE 3\% maior que o do ARIMA, mas custa menos em $\varepsilon = 1\%$, coerente com seu viés positivo e sua menor taxa de subestimação, que pedem margem menor (0,28 contra 0,32). O Holt-Winters é o previsor mais caro em $\varepsilon = 1\%$, em parte porque viola menos ($V$ de 0,43\% contra 0,87\%, dois intervalos), e um dos mais baratos em $\varepsilon = 5\%$. Já o sazonal ingênuo, de pior erro, aparece como o mais barato só porque ultrapassa $\varepsilon$ no teste: a demanda muda de comportamento entre a validação e o teste, e a margem escolhida na validação deixa de cobrir a subestimação. A reativa em $\varepsilon = 1\%$ também passa do limite, por um único intervalo.
+\begin{figure}[htbp]
+\centering
+\caption{Demanda e capacidade no teste, no ponto de operação de $\varepsilon = 1\%$}
+\IfFileExists{figures/policies_operating_point.png}{%
+  \includegraphics[width=0.85\textwidth]{figures/policies_operating_point.png}%
+}{%
+  \fbox{\parbox[c][7.9cm][c]{0.85\textwidth}{\centering\pendente{gerar com \texttt{make sim}: \texttt{results/figures/policies\_operating\_point.png}; copiar para \texttt{lib/report/figures/}}}}%
+}
+\label{fig:politicas}
+\fonte{Elaborado pelo autor.}
+\end{figure}
 
-Por fim, a política reativa altera o número de instâncias com menos da metade da frequência das preditivas, vantagem que não entra no custo. Com antecedência $L = 2$, a vantagem da previsão sobre a reativa diminui: entre as preditivas que cumprem o limite, só a GRU fica abaixo dela em $\varepsilon = 1\%$, 1,5\% a menos, e nenhuma em $\varepsilon = 5\%$. Isso contraria a motivação de que o atraso prejudica mais a reativa; hipóteses a testar em \ref{oe:sensibilidade} são o RMSE de 10\% a 25\% maior com $h = 2$ (Tabela~\ref{tab:erro-horizonte-test}) e a janela de estabilização da reativa.
+O segundo achado é que, neste rastro, o ganho vem mais da elasticidade do que da previsão. Em $\varepsilon = 5\%$, a melhor preditiva, com o ARIMA, fica só 1,7\% abaixo da reativa, e as diferenças entre previsores são de poucos por cento, com a GRU e o ARIMA alternando a primeira posição entre os dois limites. A distância até o oráculo, porém, continua grande: mesmo a GRU custa 29\% acima dele em $\varepsilon = 1\%$, e esse excesso é quase todo capacidade ociosa, já que a demanda não atendida fica abaixo de 0,1\% nas políticas que cumprem esse limite (Apêndice~\ref{ap:complementares}). O excesso vem das margens de 28\% a 42\% necessárias para cobrir o erro de previsão, o que indica espaço para previsões melhores. A questão para o PF~II é se esse espaço aparece em séries menos regulares e com antecedências maiores.
+
+O terceiro achado responde, de forma preliminar, à QP2: a ordem dos previsores por erro não se repete na ordem por custo. A GRU tem RMSE 3\% maior que o do ARIMA, mas custa menos em $\varepsilon = 1\%$, coerente com seu viés positivo e sua menor taxa de subestimação, que pedem margem menor (0,28 contra 0,32). O Holt-Winters é o mais caro em $\varepsilon = 1\%$, em parte porque viola menos (dois intervalos a menos), e um dos mais baratos em $\varepsilon = 5\%$. Já o sazonal ingênuo parece o mais barato só porque ultrapassa $\varepsilon$ no teste: a demanda muda entre a validação e o teste, e a margem escolhida deixa de cobrir a subestimação. A reativa em $\varepsilon = 1\%$ também passa do limite, por um único intervalo.
+
+Por fim, a política reativa altera o número de instâncias com menos da metade da frequência das preditivas, vantagem que não entra no custo. Com antecedência $L = 2$ (Apêndice~\ref{ap:complementares}), a vantagem da previsão sobre a reativa diminui: entre as preditivas que cumprem o limite, só a GRU fica abaixo dela em $\varepsilon = 1\%$, por 1,5\%, e nenhuma em $\varepsilon = 5\%$. Isso contraria a motivação de que o atraso prejudica mais a reativa; as hipóteses a testar em \ref{oe:sensibilidade} são o erro de previsão de 10\% a 25\% maior com $h = 2$ (Tabela~\ref{tab:erro-horizonte-test}) e a janela de estabilização da reativa.
+
+\section{Ameaças à validade}
+\label{sec:ameacas}
+
+Os resultados do PF~I estão sujeitos a quatro tipos de ameaça, e cada uma tem um tratamento previsto no PF~II.
+
+A principal ameaça à validade externa é que tudo vem de uma única série, de um único \textit{cluster}, ao longo de oito dias. Como o que se pretende generalizar é a conclusão da comparação, e não o modelo treinado (Seção~\ref{sec:dados}), o protocolo será repetido nas oito células do rastro do Google, tratadas como réplicas independentes (\ref{oe:replicacao}), com pelo menos 14 dias de treino por célula, e em várias janelas de teste da Alibaba (\ref{oe:robustez}).
+
+A ameaça à validade interna é a escolha dos parâmetros em uma única validação, de 460 intervalos, que pode não representar o teste. O sazonal ingênuo mostra o problema: seu viés passa de $+96$ na validação para $-166$ no teste, e a margem escolhida deixa de cobrir a subestimação. A GRU, por sua vez, foi treinada com uma única semente e 1.382 intervalos. O PF~II repete a escolha em três janelas, com treino expansivo, e treina a GRU com dez sementes (Figura~\ref{fig:protocolo}).
+
+Quanto à validade de construto, a demanda é extrapolada nos intervalos em que nem todas as máquinas reportam e é limitada pelo teto de 100\% de utilização de cada máquina, o que subestima os picos; a violação de SLA é aproximada pela capacidade, sem latência; e a agregação supõe capacidade intercambiável. Além disso, a memória fica entre 78\% e 94\% do total de máquinas, varia pouco e se correlaciona fracamente com o processador (Apêndice~\ref{ap:dados}). Quando ela entrar na alocação (\ref{oe:memoria}), tenderá a definir o número de instâncias e a reduzir o papel da previsão; por isso, o PF~II reportará os resultados também com o processador isolado, para separar os dois efeitos.
+
+Por fim, quanto à validade da conclusão, um intervalo de teste vale 0,22 ponto percentual de $V$, e diferenças de 1\% a 3\% no custo entre previsores podem ser ruído. Por isso, nenhuma afirmação de superioridade é feita no PF~I, e o PF~II adota o critério de \textit{bootstrap} com correção de Holm da Seção~\ref{sec:objetivos}.
+
+\section{Pendências para o Projeto Final II}
+\label{sec:pendencias}
+
+Ficam para o PF~II a incorporação da memória (\ref{oe:memoria}), a avaliação em várias janelas e sementes (\ref{oe:robustez}) e a replicação nas oito células do rastro do Google (\ref{oe:replicacao}), além da conclusão de \ref{oe:custo} a \ref{oe:sensibilidade} com os resultados finais. As atividades e os prazos correspondentes estão na Tabela~\ref{tab:cronograma-pf2}.

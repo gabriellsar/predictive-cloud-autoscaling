@@ -4,16 +4,18 @@
 \section{Motivação}
 \label{sec:motivacao}
 
-A computação em nuvem consolidou-se como a principal forma de disponibilizar infraestrutura computacional. O provedor mantém grandes centros de dados e precisa decidir, de forma contínua, quanto de processamento, memória e armazenamento deixar disponível, e, com a demanda crescente, impulsionada por aplicações de Inteligência Artificial e de análise de dados, a gestão eficiente desses recursos tornou-se central para a sustentabilidade econômica dos provedores \cite{rossi2023forecasting}.
+Um provedor de nuvem precisa decidir, de forma contínua, quanta capacidade de processamento e de memória manter ativa nos seus centros de dados. Com a demanda crescente, impulsionada por aplicações de Inteligência Artificial e de análise de dados, essa decisão tornou-se central para a sustentabilidade econômica dos provedores \cite{rossi2023forecasting}.
 
-A carga de trabalho, porém, não é constante: apresenta picos, padrões periódicos e variações aparentemente aleatórias. A abordagem mais comum é a alocação reativa, que ajusta os recursos depois de observar uma mudança na demanda, normalmente por regras de limiar sobre a utilização \cite{lorido2014autoscaling}; como a reação chega atrasada, ela tende a degradar o desempenho nos picos e a desperdiçar recursos nos períodos de baixa \cite{bodra2025ml}. Manter recursos em excesso (superprovisionamento) garante a qualidade do serviço, mas eleva o custo; manter recursos de menos (subprovisionamento) reduz o custo, mas provoca violações dos Acordos de Nível de Serviço (\textit{Service Level Agreements}, SLA) firmados com os clientes.
+A decisão pode errar em duas direções. Manter recursos em excesso (superprovisionamento) garante a qualidade do serviço, mas eleva o custo; manter recursos de menos (subprovisionamento) reduz o custo, mas viola os Acordos de Nível de Serviço (\textit{Service Level Agreements}, SLA) firmados com os clientes. A abordagem mais comum é a alocação reativa, que ajusta os recursos depois de observar uma mudança na utilização, normalmente por regras de limiar \cite{lorido2014autoscaling}. Como a reação chega atrasada, ela tende a degradar o serviço nos picos e a desperdiçar recursos nos períodos de baixa \cite{bodra2025ml}.
 
-A alocação preditiva usa o histórico de uso para antecipar a demanda e provisionar recursos antes que sejam necessários \cite{bodra2025ml}, o que faz da previsão de carga uma pré-condição para otimizar a alocação \cite{rossi2023forecasting}. Essa previsão foi tradicionalmente tratada com modelos estatísticos lineares, como o modelo autorregressivo integrado de médias móveis (ARIMA) \cite{calheiros2015arima}, e, mais recentemente, com redes neurais recorrentes, inclusive em abordagens que consideram processador e memória simultaneamente \cite{xu2022esdnn}.
+A alocação preditiva usa o histórico para antecipar a demanda e provisionar antes que ela chegue \cite{bodra2025ml}, o que faz da previsão de carga uma pré-condição para otimizar a alocação \cite{rossi2023forecasting}. Essa previsão foi tratada com modelos estatísticos, como o ARIMA \cite{calheiros2015arima}, e, mais recentemente, com redes neurais recorrentes \cite{xu2022esdnn}. A previsão, porém, só tem valor se levar a decisões melhores, e menor erro não garante menor custo: superestimar a demanda gera capacidade ociosa, e subestimá-la gera violações.
 
 \section{Definição do problema}
 \label{sec:definicao-problema}
 
-O problema tem duas partes encadeadas. A primeira é de previsão: dado o histórico de utilização de um \textit{cluster}, amostrado em intervalos regulares, estimar a demanda de processador e de memória em um horizonte curto. A segunda é de decisão: a partir dessa estimativa, determinar quantas instâncias (máquinas virtuais ou contêineres) manter ativas em cada intervalo, o que pode ser formulado como a minimização do custo operacional sujeita a uma restrição de qualidade de serviço:
+A pergunta deste trabalho é \textbf{o quanto a qualidade da previsão de carga reduz o custo de alocação sem aumentar as violações de SLA}, comparando redes neurais com métodos tradicionais de previsão.
+
+A decisão estudada é a do escalonamento horizontal de um \textit{cluster}: a cada intervalo de cinco minutos, escolher quantas instâncias de mesma capacidade manter ativas para atender à demanda total. A capacidade é tratada como um conjunto de instâncias intercambiáveis, e por isso o alvo da previsão é a demanda agregada do \textit{cluster}, e não a de cada máquina ou serviço, cuja alocação envolve o posicionamento de máquinas virtuais, fora do escopo deste trabalho. O problema pode ser formulado como a minimização do custo sujeita a um limite de violações:
 
 \begin{equation}
 \label{eq:problema}
@@ -22,14 +24,20 @@ O problema tem duas partes encadeadas. A primeira é de previsão: dado o histó
 \frac{1}{T} \sum_{t=1}^{T} \mathbf{1}\left[\, d_t > k \cdot n_t \,\right] \leq \varepsilon,
 \end{equation}
 
-\noindent em que $n_t$ é o número de instâncias ativas no intervalo $t$, $c$ é o custo de uma instância por intervalo, $k$ é a capacidade de uma instância, $d_t$ é a demanda real, $\mathbf{1}[\cdot]$ é a função indicadora e $\varepsilon$ é a fração máxima tolerada de intervalos com violação de SLA. Como a decisão é tomada com antecedência $L$ (Seção~\ref{subsec:provisionamento}), antes de $d_t$ ser conhecida, ela depende de uma previsão, e a Seção~\ref{sec:solucao} define como a restrição é verificada na prática.
+\noindent em que $n_t$ é o número de instâncias ativas no intervalo $t$, $c$ é o custo de uma instância por intervalo, $k$ é a capacidade de uma instância, $d_t$ é a demanda real, $\mathbf{1}[\cdot]$ é a função indicadora e $\varepsilon$ é a fração máxima tolerada de intervalos com violação de SLA.
+
+Como uma nova instância leva tempo para ficar disponível, a decisão sobre $n_t$ precisa ser tomada com antecedência $L$ (Seção~\ref{subsec:provisionamento}), antes de $d_t$ ser conhecida. O problema tem, portanto, duas partes encadeadas: prever a demanda $L$ intervalos à frente e converter essa previsão em um número de instâncias. Para que as diferenças de custo possam ser atribuídas à previsão, este trabalho mantém fixa a regra de conversão e varia apenas o previsor (Seção~\ref{sec:solucao}).
 
 \section{Justificativa}
 \label{sec:justificativa}
 
-A relevância do problema é econômica e operacional. Cada ponto percentual de recursos ociosos representa custo para o provedor, e cada violação de SLA representa perda de qualidade percebida pelo cliente e, eventualmente, penalidades contratuais. Apesar do volume de trabalhos sobre previsão de carga, nos trabalhos revisados falta uma avaliação de ponta a ponta, com dados públicos, que meça quanto a previsão reduz o custo de alocação quando redes neurais e métodos tradicionais são submetidos à mesma política, lacuna discutida na Seção~\ref{sec:lacuna}.
+A relevância do problema é econômica e operacional. Cada ponto percentual de capacidade ociosa é custo para o provedor, e cada violação de SLA é perda de qualidade percebida pelo cliente e, eventualmente, penalidade contratual.
+
+Apesar do volume de trabalhos sobre previsão de carga, nos trabalhos revisados falta uma avaliação de ponta a ponta, com dados públicos, que submeta previsores de complexidade crescente à mesma política de alocação e meça quanto custo cada um economiza para um mesmo nível de serviço (Seção~\ref{sec:lacuna}).
+
+A pergunta também não é trivial por a carga de um \textit{cluster} ter ciclo diário. O ciclo descreve a forma geral do dia, mas a decisão depende das variações de 5 a 30 minutos, que ele não explica: na série usada neste trabalho, repetir o valor do dia anterior é o pior dos previsores avaliados (Seções~\ref{sec:dados} e~\ref{sec:resultados-preliminares}). Se, ainda assim, métodos simples chegarem perto de uma rede neural, esse também é um resultado útil, porque indica ao provedor quanto vale investir em previsores mais complexos.
 
 \section{Organização do documento}
 \label{sec:organizacao}
 
-O Capítulo~\ref{cap:situacao-atual} apresenta os conceitos, as abordagens existentes e as tecnologias utilizadas; o Capítulo~\ref{cap:objetivos}, a solução proposta, as métricas, os objetivos e o escopo; o Capítulo~\ref{cap:plano-acao}, a revisão do plano de ação e os resultados preliminares; e o Capítulo~\ref{cap:cronogramas}, os cronogramas do Projeto Final I (PF~I) e do Projeto Final II (PF~II).
+O Capítulo~\ref{cap:situacao-atual} apresenta os conceitos, as abordagens existentes com suas limitações e as tecnologias utilizadas. O Capítulo~\ref{cap:objetivos} descreve a solução proposta, os dados e sua caracterização, as métricas, os objetivos e o escopo. O Capítulo~\ref{cap:plano-acao} compara o plano com o que foi realizado, apresenta os resultados preliminares e discute as ameaças à validade e como o Projeto Final II as trata. O Capítulo~\ref{cap:cronogramas} traz os cronogramas do Projeto Final I (PF~I), planejado e real, e do Projeto Final II (PF~II).

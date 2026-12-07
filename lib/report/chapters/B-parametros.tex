@@ -1,7 +1,35 @@
-\chapter{Parâmetros dos dados, dos previsores e do Projeto Final II}
+\chapter{Parâmetros e ferramentas do protótipo}
 \label{ap:parametros}
 
-A Tabela~\ref{tab:parametros-previsores} complementa a Tabela~\ref{tab:parametros} com os parâmetros dos dados, dos previsores e do Projeto Final II.
+A Tabela~\ref{tab:parametros} reúne os parâmetros da alocação e da avaliação, mantidos no Projeto Final II salvo na sensibilidade a $L$, nas várias janelas de teste e no rastro do Google. A Tabela~\ref{tab:parametros-previsores} traz os parâmetros dos dados, dos previsores e do Projeto Final II, e a Tabela~\ref{tab:tecnologias}, as ferramentas usadas em cada etapa.
+
+\begin{table}[!htbp]
+\centering
+\caption{Parâmetros da alocação e da avaliação}
+\label{tab:parametros}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.9cm} >{\centering\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} \\
+\midrule
+Intervalo de agregação & $\Delta$ & 5 minutos \\
+Divisão treino/validação/teste (PF~I) & -- & 60\% / 20\% / 20\%, cronológica \\
+Horizontes de previsão avaliados & $h$ & 1, 2, 3 e 6 intervalos (5 a 30 min) \\
+Antecedência da decisão & $L$ & 1 intervalo; 2 na análise de sensibilidade \\
+Instâncias no pico do treino & $n_{\mathrm{pico}}$ & 50 (cada instância vale 2\% do pico) \\
+Capacidade de uma instância & $k$ & Pico do treino dividido por $n_{\mathrm{pico}}$ (60,94 máquinas equivalentes) \\
+Custo por instância e intervalo & $c$ & 1 \\
+Número mínimo de instâncias & $n_{\min}$ & 1 \\
+Grade de margens (preditiva) & $m$ & 0 a 0,60, com passo 0,01 \\
+Grade de utilizações-alvo (reativa) & $u^{*}$ & 0,50 a 0,99, com passo 0,01 \\
+Tolerância e estabilização (reativa) & -- & 10\% e 6 intervalos (30 min) \\
+Limites de violação & $\varepsilon$ & 1\% e 5\% \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{table}
 
 \begin{table}[!htbp]
 \centering
@@ -40,6 +68,27 @@ Semente (PF~I) & -- & 42 \\
 Sementes da GRU & -- & 10, de 42 a 51 \\
 Janelas de teste na Alibaba & -- & 3 de 1 dia (288 intervalos); treino expansivo; validação de 1 dia \\
 Janelas de teste no Google & -- & 3 a 4 de 2 a 3 dias por célula; treino expansivo de pelo menos 14 dias; validação do tamanho do teste \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ferramentas por etapa do \textit{pipeline}}
+\label{tab:tecnologias}
+\renewcommand{\arraystretch}{1.4}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Etapa} & \textbf{Ferramenta} & \textbf{Uso no trabalho} \\
+\midrule
+Dados & DuckDB \cite{raasveldt2019duckdb} & Agregação do rastro bruto por consultas SQL, sem carregá-lo inteiro na memória \\
+ & Parquet, pandas \cite{mckinney2010pandas} e NumPy \cite{harris2020numpy} & Armazenamento e manipulação das séries; previsores ingênuo, média móvel e sazonal ingênuo \\
+Previsão & statsmodels \cite{seabold2010statsmodels}; PyTorch \cite{paszke2019pytorch} para CPU & ARIMA e Holt-Winters; GRU, sem exigir GPU \\
+Simulação & Python; CloudSim Plus \cite{silvafilho2017cloudsimplus} como validação opcional (PF~II) & Alocação intervalo a intervalo e métricas \\
+Resultados & Matplotlib \cite{hunter2007matplotlib} & Figuras \\
+Ambiente & uv, Docker, Makefile, pytest, Git e GitHub & Dependências travadas, contêiner, encadeamento das etapas, testes e versionamento \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor.}

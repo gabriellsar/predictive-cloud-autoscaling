@@ -4,34 +4,32 @@
 %% Célula preenchida das tabelas de cronograma.
 \newcommand{\cronocel}{\cellcolor{gray!40}}
 
-Nas duas tabelas, as células marcam os meses de cada atividade, e a coluna \textbf{OE} a relaciona aos objetivos da Tabela~\ref{tab:objetivos}.
-
 \section{Projeto Final I}
 \label{sec:cronograma-pf1}
 
-O Projeto Final I ocupou de agosto a novembro de 2026 (Tabela~\ref{tab:cronograma-pf1}): agosto e setembro foram dedicados à escolha do tema, aos estudos e à proposta, e outubro, à construção e à avaliação do protótipo.
+A Tabela~\ref{tab:cronograma-pf1} compara o planejado com o realizado; a coluna \textbf{OE} remete aos objetivos da Tabela~\ref{tab:objetivos}. O protótipo ficou pronto uma semana antes do previsto, o que antecipou a GRU e os experimentos, e o simulador, previsto no CloudSim Plus, foi feito em Python (Seção~\ref{sec:atividades-realizadas}).
 
 \begin{table}[htbp]
 \centering
-\caption{Cronograma do Projeto Final I}
+\caption{Cronograma planejado e realizado do Projeto Final I, em 2026}
 \label{tab:cronograma-pf1}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{l c *{4}{>{\centering\arraybackslash}X} c}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c >{\centering\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{2.6cm}}
 \toprule
-\textbf{Atividade} & \textbf{OE} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Conclusão} \\
+\textbf{Atividade} & \textbf{OE} & \textbf{Planejado} & \textbf{Realizado} \\
 \midrule
-Escolha do tema e da pergunta & -- & \cronocel & & & & -- \\
-Revisão bibliográfica & -- & & \cronocel & & & -- \\
-Elaboração da proposta & -- & & \cronocel & & & -- \\
-Ambiente e repositório & \ref{oe:reprodutibilidade} & & & \cronocel & & 14/10 \\
-Tratamento dos dados & \ref{oe:dados} & & & \cronocel & & 15/10 \\
-Previsores tradicionais & \ref{oe:previsores} & & & \cronocel & & 15/10 \\
-Simulador e políticas & \ref{oe:simulador} & & & \cronocel & & 15/10 \\
-Rede neural (GRU) & \ref{oe:previsores} & & & \cronocel & & 20/10 \\
-Experimentos preliminares & \ref{oe:custo} a \ref{oe:sensibilidade} & & & \cronocel & & 21/10 \\
-Redação do relatório & -- & & & \cronocel & \cronocel & -- \\
-Entrega do relatório & -- & & & & \cronocel & 22/11 (prevista) \\
+Escolha do tema e da pergunta & -- & ago. & ago. \\
+Revisão bibliográfica & -- & set. & set. \\
+Elaboração da proposta & -- & set. & set. \\
+Ambiente e repositório & \ref{oe:reprodutibilidade} & 14 a 21/10 & 14/10 \\
+Tratamento dos dados & \ref{oe:dados} & 14 a 21/10 & 15/10 \\
+Previsores tradicionais & \ref{oe:previsores} & 14 a 21/10 & 15/10 \\
+Simulador e políticas & \ref{oe:simulador} & 14 a 21/10 & 15/10 \\
+Rede neural (GRU) & \ref{oe:previsores} & 22 a 28/10 & 20/10 \\
+Experimentos preliminares & \ref{oe:custo} a \ref{oe:sensibilidade} & 29/10 a 04/11 & 21/10 \\
+Redação e revisão do relatório & -- & out. e nov. & out. a dez. \\
+Entrega do relatório & -- & 10/11 & 07/12 \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor.}
@@ -40,9 +38,9 @@ Entrega do relatório & -- & & & & \cronocel & 22/11 (prevista) \\
 \section{Projeto Final II}
 \label{sec:cronograma-pf2}
 
-O Projeto Final II vai de dezembro de 2026 à defesa, no fim de junho de 2027 (Tabela~\ref{tab:cronograma-pf2}), e começa pela memória, de que dependem todos os resultados finais.
+O Projeto Final II vai de dezembro de 2026 à defesa, no fim de junho de 2027 (Tabela~\ref{tab:cronograma-pf2}). Começa pela memória, de que dependem os resultados finais; a replicação no Google e as várias janelas e sementes respondem às ameaças da Seção~\ref{sec:ameacas}.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Cronograma do Projeto Final II}
 \label{tab:cronograma-pf2}
@@ -55,7 +53,7 @@ O Projeto Final II vai de dezembro de 2026 à defesa, no fim de junho de 2027 (T
 \textbf{Atividade} & \textbf{OE} & \textbf{Dez} & \textbf{Jan} & \textbf{Fev} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} \\
 \midrule
 Incorporação da memória & \ref{oe:memoria} & \cronocel & \cronocel & & & & & \\
-Replicação no rastro do Google & \ref{oe:replicacao} & & \cronocel & \cronocel & \cronocel & & & \\
+Replicação nas 8 células do Google & \ref{oe:replicacao} & & \cronocel & \cronocel & \cronocel & & & \\
 Várias sementes e janelas de teste & \ref{oe:robustez} & & & & \cronocel & \cronocel & & \\
 Experimentos finais & \ref{oe:custo}, \ref{oe:erro} & & & & & \cronocel & \cronocel & \\
 Sensibilidade à antecedência $L$ & \ref{oe:sensibilidade} & & & & & \cronocel & \cronocel & \\
